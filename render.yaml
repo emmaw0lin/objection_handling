@@ -1,0 +1,24 @@
+databases:
+  - name: objection-handling-db
+    plan: basic-256mb
+    databaseName: objection_handling
+    user: objection_handling
+
+services:
+  - type: web
+    name: objection-handling-trainer
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: objection-handling-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5

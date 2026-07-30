@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <div class="progress">Question {{ question_number }} of {{ total_questions }}</div>
+    <div class="category-tag">{{ objection.category }}</div>
+
+    <blockquote>&ldquo;{{ objection.customer_quote }}&rdquo;</blockquote>
+
+    <h3>Your response</h3>
+    <p class="your-answer">{{ response.answer_text }}</p>
+
+    <div class="score-badge score-{{ response.score }}">Score: {{ response.score }} / 5</div>
+
+    <h3>Coaching feedback</h3>
+    <p>{{ response.feedback }}</p>
+
+    <div class="feedback-grid">
+      <div>
+        <h4>What worked</h4>
+        <p>{{ response.strengths }}</p>
+      </div>
+      <div>
+        <h4>What to improve</h4>
+        <p>{{ response.improvements }}</p>
+      </div>
+    </div>
+
+    {% if is_last %}
+      <a class="button" href="{{ url_for('results', attempt_id=attempt.id) }}">See final results</a>
+    {% else %}
+      <a class="button" href="{{ url_for('quiz', attempt_id=attempt.id) }}">Next question</a>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h1>Results for {{ attempt.rep_name }}</h1>
+    <div class="score-badge score-{{ avg_score | round | int }}">
+      Average score: {{ "%.1f"|format(avg_score) }} / 5
+    </div>
+
+    {% for r in responses %}
+      <div class="result-item">
+        <div class="category-tag">{{ r.objection.category }}</div>
+        <blockquote>&ldquo;{{ r.objection.customer_quote }}&rdquo;</blockquote>
+        <p class="your-answer"><strong>Your response:</strong> {{ r.answer_text }}</p>
+        <div class="score-badge score-{{ r.score }}">Score: {{ r.score }} / 5</div>
+        <p>{{ r.feedback }}</p>
+      </div>
+    {% endfor %}
+
+    <a class="button" href="{{ url_for('index') }}">Start a new attempt</a>
+  </div>
+{% endblock %}

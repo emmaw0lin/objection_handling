@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h1>Objection Handling Practice</h1>
+    <p>
+      Practice responding to real objections and questions pulled from Render discovery
+      calls. You'll get a scenario, type your response in your own words, and get
+      immediate AI coaching feedback on each answer.
+    </p>
+    <form method="post" action="{{ url_for('start') }}">
+      <label for="rep_name">Your name</label>
+      <input type="text" id="rep_name" name="rep_name" placeholder="Jane Doe" required>
+      <button type="submit">Start quiz</button>
+    </form>
+  </div>
+{% endblock %}

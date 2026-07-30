@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <div class="progress">Question {{ question_number }} of {{ total_questions }}</div>
+    <div class="category-tag">{{ objection.category }}</div>
+
+    <h2>Scenario</h2>
+    <p>{{ objection.context }}</p>
+
+    <blockquote>&ldquo;{{ objection.customer_quote }}&rdquo;</blockquote>
+
+    <form method="post" action="{{ url_for('answer', attempt_id=attempt.id) }}">
+      <input type="hidden" name="objection_id" value="{{ objection.id }}">
+      <label for="answer_text">How would you respond?</label>
+      <textarea id="answer_text" name="answer_text" rows="8" required
+        placeholder="Type your response as if you were on the call..."></textarea>
+      <button type="submit">Submit response</button>
+    </form>
+  </div>
+{% endblock %}
