@@ -31,6 +31,37 @@ def create_app():
     return app
 
 
+# Identity headers injected by common authenticating proxies, most human-readable
+# first. Set IDENTITY_HEADER to pin a single header once you've confirmed which one
+# your proxy actually sends (see /headers).
+IDENTITY_HEADERS = (
+    "x-forwarded-preferred-username",
+    "x-forwarded-user",
+    "x-forwarded-email",
+    "cf-access-authenticated-user-email",
+    "x-goog-authenticated-user-email",
+    "x-ms-client-principal-name",
+    "tailscale-user-login",
+)
+
+
+def current_user():
+    """Username injected by the auth proxy; '' when running locally.
+
+    Only trustworthy because the app is reachable exclusively through the proxy —
+    use it for attribution and display, never for authorization.
+    """
+    pinned = os.environ.get("IDENTITY_HEADER", "").strip()
+    candidates = (pinned,) if pinned else IDENTITY_HEADERS
+
+    for header in candidates:
+        value = request.headers.get(header, "").strip()
+        if value:
+            # Google IAP prefixes the address, e.g. "accounts.google.com:jane@x.com"
+            return value.split(":", 1)[1] if value.startswith("accounts.google.com:") else value
+    return ""
+
+
 def _seed_objections_if_empty():
     if Objection.query.count() > 0:
         return
@@ -40,13 +71,24 @@ def _seed_objections_if_empty():
 
 
 def register_routes(app):
+    @app.context_processor
+    def inject_current_user():
+        return {"current_user": current_user()}
+
+    if os.environ.get("DEBUG_HEADERS"):
+        # Temporary: confirm which identity header the proxy sends, then unset
+        # DEBUG_HEADERS. It leaks internal headers, including forwarded auth tokens.
+        @app.route("/headers")
+        def headers():
+            return dict(request.headers)
+
     @app.route("/")
     def index():
         return render_template("index.html")
 
     @app.route("/start", methods=["POST"])
     def start():
-        rep_name = request.form.get("rep_name", "").strip() or "Anonymous"
+        rep_name = current_user()
         objection_ids = [o.id for o in Objection.query.all()]
         random.shuffle(objection_ids)
         attempt = Attempt(rep_name=rep_name, objection_order=objection_ids)

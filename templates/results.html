@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
   <div class="card">
-    <h1>Results for {{ attempt.rep_name }}</h1>
+    <h1>{% if attempt.rep_name %}Results for {{ attempt.rep_name }}{% else %}Your results{% endif %}</h1>
     <div class="score-badge score-{{ avg_score | round | int }}">
       Average score: {{ "%.1f"|format(avg_score) }} / 5
     </div>

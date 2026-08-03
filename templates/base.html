@@ -9,6 +9,7 @@
 <body>
   <header class="topbar">
     <div class="brand">Render Objection Handling Trainer</div>
+    {% if current_user %}<div class="user">{{ current_user }}</div>{% endif %}
   </header>
   <main class="container">
     {% block content %}{% endblock %}

@@ -8,8 +8,7 @@
       immediate AI coaching feedback on each answer.
     </p>
     <form method="post" action="{{ url_for('start') }}">
-      <label for="rep_name">Your name</label>
-      <input type="text" id="rep_name" name="rep_name" placeholder="Jane Doe" required>
+      {% if current_user %}<p class="signed-in">Signed in as <strong>{{ current_user }}</strong></p>{% endif %}
       <button type="submit">Start quiz</button>
     </form>
   </div>
