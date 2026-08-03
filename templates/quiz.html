@@ -9,12 +9,34 @@
 
     <blockquote>&ldquo;{{ objection.customer_quote }}&rdquo;</blockquote>
 
-    <form method="post" action="{{ url_for('answer', attempt_id=attempt.id) }}">
+    <form method="post" action="{{ url_for('answer', attempt_id=attempt.id) }}" id="answer-form">
       <input type="hidden" name="objection_id" value="{{ objection.id }}">
       <label for="answer_text">How would you respond?</label>
       <textarea id="answer_text" name="answer_text" rows="8" required
         placeholder="Type your response as if you were on the call..."></textarea>
-      <button type="submit">Submit response</button>
+      <button type="submit" id="submit-answer">Submit response</button>
     </form>
   </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById("answer-form");
+      var button = document.getElementById("submit-answer");
+      var idleLabel = button.textContent;
+
+      form.addEventListener("submit", function () {
+        // Grading takes several seconds; lock the button so the response is only
+        // submitted once and the wait is visible.
+        button.disabled = true;
+        button.innerHTML = '<span class="spinner" aria-hidden="true"></span>Grading response…';
+      });
+
+      // Restore the idle button if the browser serves this page from cache
+      // (e.g. the rep hits back after grading).
+      window.addEventListener("pageshow", function () {
+        button.disabled = false;
+        button.textContent = idleLabel;
+      });
+    })();
+  </script>
 {% endblock %}
