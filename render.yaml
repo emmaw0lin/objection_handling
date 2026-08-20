@@ -1,5 +1,7 @@
 # Exported from Render on 2026-08-20T18:51:15Z
 version: "1"
+previews:
+  generation: automatic # Enable preview environments
 projects:
 - name: Objection Handling Tool
   environments:
@@ -9,7 +11,7 @@ projects:
       name: objection_handling
       runtime: python
       repo: https://github.com/emmaw0lin/objection_handling
-      plan: starter
+      plan: pro
       envVars:
       - key: ANTHROPIC_API_KEY
         sync: false
