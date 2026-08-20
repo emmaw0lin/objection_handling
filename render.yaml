@@ -1,24 +1,38 @@
-databases:
-  - name: objection-handling-db
-    plan: basic-256mb
-    databaseName: objection_handling
-    user: objection_handling
-
-services:
-  - type: web
-    name: objection-handling-trainer
-    runtime: python
-    plan: starter
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
-    envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: objection-handling-db
-          property: connectionString
-      - key: SECRET_KEY
-        generateValue: true
+# Exported from Render on 2026-08-20T18:41:29Z
+version: "1"
+projects:
+- name: Objection Handling Tool
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: objection_handling
+      runtime: python
+      repo: https://github.com/emmaw0lin/objection_handling
+      plan: starter
+      envVars:
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: ANTHROPIC_MODEL
-        value: claude-sonnet-5
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: objectionhandling
+          property: connectionString
+      - key: SECRET_KEY
+        sync: false
+      region: ohio
+      buildCommand: pip install -r requirements.txt
+      startCommand: gunicorn app:app
+      autoDeployTrigger: commit
+    databases:
+    - name: objectionhandling
+      databaseName: objectionhandling
+      user: objectionhandling_user
+      plan: basic-256mb
+      region: ohio
+      ipAllowList:
+      - source: 0.0.0.0/0
+        description: everywhere
+      postgresMajorVersion: "18"
+      diskSizeGB: 1
