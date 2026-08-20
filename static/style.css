@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  --bg: #f5f6f8;
+  --bg: #ffe4ec;
   --card-bg: #ffffff;
   --text: #1a1a1a;
   --muted: #5b6270;
@@ -22,7 +22,7 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive, sans-serif;
   background: var(--bg);
   color: var(--text);
 }
